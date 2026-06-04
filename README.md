@@ -23,7 +23,7 @@ Produce l'eseguibile `qsim`.
 Esempio:
 
 ```bash
-./qsim -a util/H2-init.q -b util/H2-circ.q -c 4
+./qsim -a H2-init.q -b H2-circ.q -c 4
 ```
 
 ## Output
