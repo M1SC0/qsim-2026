@@ -13,8 +13,8 @@
 #include <complex.h>
 
 /* matrix_create: crea una matrice quadrata dim x dim di zeri.
- *   dim: dimensione della matrice
- *   ritorno: struct Matrix con data allocato (calloc) */
+ *   input: dim -> dimensione della matrice
+ *   output: struct Matrix con data allocato (calloc) */
 Matrix matrix_create(int dim) {
     Matrix m;
     m.dim = dim;
@@ -23,7 +23,7 @@ Matrix matrix_create(int dim) {
 }
 
 /* matrix_free: dealloca i dati interni di una matrice.
- *   m: puntatore alla matrice da deallocare (data viene liberato e messo a NULL) */
+ *   input: m -> puntatore alla matrice da deallocare (data viene liberato e messo a NULL) */
 void matrix_free(Matrix *m) {
     if (m->data) {
         free(m->data);
@@ -140,9 +140,9 @@ Matrix *mult_and_reduce_matrices(Matrix **list, size_t count, int nthreads) {
 // --- Evoluzione ---
 
 /* final_vector_multiply: calcola il prodotto matrice-vettore.
- *   m: matrice (ridotta) del circuito
- *   v: vettore di stato iniziale
- *   ritorno: nuovo vettore risultato (da freeare dal chiamante) */
+ *   input: m -> matrice (ridotta) del circuito
+ *          v -> vettore di stato iniziale
+ *   output: nuovo vettore risultato (da freeare dal chiamante) */
 double complex *final_vector_multiply(const Matrix *m, const double complex *v) {
     double complex *out = malloc(m->dim * sizeof(double complex));
 
@@ -172,7 +172,7 @@ typedef struct {
  * measure_worker: genera count campioni dalla distribuzione g_probs[].
  *                 Ogni thread ha il proprio seed (rand_r, thread-safe).
  * input: arg -> punta a MeasureThreadArgs (counts locale, count)
- * output:
+ * output: nessuno
 */
 void *measure_worker(void *arg) {
     MeasureThreadArgs *a = (MeasureThreadArgs *)arg;

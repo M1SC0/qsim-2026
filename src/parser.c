@@ -13,7 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define LENGHT_MATRIX_NAME 128  /* lunghezza massima del nome di una porta */
+#define LENGTH_MATRIX_NAME 128  /* lunghezza massima del nome di una porta */
 
 /*
 parse_next_complex: trova e legge un numero complesso da una stringa
@@ -71,7 +71,7 @@ static double complex parse_next_complex(char **ptr) {
 parse_init_file: legge il file init.q e popola InitArgs.
 input: path -> percorso del file init
        out  -> struct da riempire
-ritorno: 0 = successo, -1 = errore
+output: 0 = successo, -1 = errore
 */
 int parse_init_file(const char *path, InitArgs *out) {
     // Apertura file
@@ -128,7 +128,7 @@ parse_circuit_file: legge il file circ.q e popola CircArgs.
 input: path -> percorso del file circuit
        dim  -> dimensione delle matrici (2^nqubits)
        out  -> struct da riempire
-ritorno: 0 = successo, -1 = errore
+output: 0 = successo, -1 = errore
 */
 int parse_circuit_file(const char *path, int dim, CircArgs *out) {
     // Apertura file
@@ -164,7 +164,7 @@ int parse_circuit_file(const char *path, int dim, CircArgs *out) {
         while (isspace((unsigned char)*p)) p++;
 
         // Leggo il nome della porta fino al primo spazio o parentesi, lo assegno a name e termino con \0
-        char name[LENGHT_MATRIX_NAME];
+        char name[LENGTH_MATRIX_NAME];
         int ni = 0;
         while (!isspace((unsigned char)*p) && *p != '[') {
             name[ni] = *p;
@@ -197,7 +197,7 @@ int parse_circuit_file(const char *path, int dim, CircArgs *out) {
     p = strstr(buf, "#circ");
     if (p) {
         p += 5;
-        char name[LENGHT_MATRIX_NAME];
+        char name[LENGTH_MATRIX_NAME];
         int offset;
 
         // Leggo i token dopo "#circ" fino alla fine della riga o alla parola chiave "measure"
